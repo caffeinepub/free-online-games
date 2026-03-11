@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 15 0.02 260;
+    --foreground: 96 0.01 260;
+    --card: 20 0.025 260;
+    --card-foreground: 96 0.01 260;
+    --popover: 18 0.025 260;
+    --popover-foreground: 96 0.01 260;
+    --primary: 82 0.22 140;
+    --primary-foreground: 15 0.02 260;
+    --secondary: 72 0.19 55;
+    --secondary-foreground: 15 0.02 260;
+    --muted: 25 0.02 260;
+    --muted-foreground: 55 0.04 260;
+    --accent: 68 0.22 340;
+    --accent-foreground: 15 0.02 260;
+    --destructive: 60 0.22 25;
+    --destructive-foreground: 96 0.01 260;
+    --border: 28 0.03 260;
+    --input: 28 0.03 260;
+    --ring: 82 0.22 140;
+    --radius: 0.75rem;
+    --chart-1: 82 0.22 140;
+    --chart-2: 72 0.19 55;
+    --chart-3: 68 0.22 340;
+    --chart-4: 65 0.18 200;
+    --chart-5: 75 0.15 300;
+    --sidebar: 18 0.025 260;
+    --sidebar-foreground: 96 0.01 260;
+    --sidebar-primary: 82 0.22 140;
+    --sidebar-primary-foreground: 15 0.02 260;
+    --sidebar-accent: 25 0.03 260;
+    --sidebar-accent-foreground: 96 0.01 260;
+    --sidebar-border: 28 0.03 260;
+    --sidebar-ring: 82 0.22 140;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    background-image: radial-gradient(
+        ellipse 80% 50% at 50% -20%,
+        oklch(25 0.06 260 / 0.4),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 80% 80%,
+        oklch(20 0.05 140 / 0.15),
+        transparent
+      );
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Outfit", sans-serif;
+  }
+  .font-body {
+    font-family: "General Sans", sans-serif;
+  }
+  .font-heading {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+  .glow-primary {
+    box-shadow: 0 0 20px oklch(82 0.22 140 / 0.4), 0 0 40px
+      oklch(82 0.22 140 / 0.2);
+  }
+  .glow-accent {
+    box-shadow: 0 0 20px oklch(68 0.22 340 / 0.4), 0 0 40px
+      oklch(68 0.22 340 / 0.2);
+  }
+  .glow-secondary {
+    box-shadow: 0 0 20px oklch(72 0.19 55 / 0.4), 0 0 40px
+      oklch(72 0.19 55 / 0.2);
+  }
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 8px 32px oklch(0 0 0 / 0.5), 0 0 0 1px
+      oklch(82 0.22 140 / 0.2);
+  }
+  .scanline {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0 0 0 / 0.03) 2px,
+      oklch(0 0 0 / 0.03) 4px
+    );
+  }
+}
